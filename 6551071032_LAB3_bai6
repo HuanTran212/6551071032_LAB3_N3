@@ -1,0 +1,43 @@
+.data
+prompt1: .asciiz "Nhap so thu nhat: "
+prompt2: .asciiz "Nhap so thu hai: "
+output: .asciiz "So lon hon la: "
+
+.text
+.globl main
+
+main:
+    li      $v0, 4
+    la      $a0, prompt1
+    syscall
+
+    li      $v0, 5
+    syscall
+    move    $s0, $v0
+
+    li      $v0, 4
+    la      $a0, prompt2
+    syscall
+
+    li      $v0, 5
+    syscall
+    move    $s1, $v0
+
+    li      $v0, 4
+    la      $a0, output
+    syscall
+
+    bge     $s0, $s1, Num1_Is_Greater
+    
+    move    $a0, $s1
+    j       Print_Result
+
+Num1_Is_Greater:
+    move    $a0, $s0
+
+Print_Result:
+    li      $v0, 1
+    syscall
+
+    li      $v0, 10
+    syscall

@@ -1,0 +1,102 @@
+.data
+prompt_n: .asciiz "Nhap n: "
+prompt_elem: .asciiz "Nhap phan tu thu "
+colon: .asciiz ": "
+msg_max: .asciiz "Gia tri lon nhat: "
+msg_min: .asciiz "Gia tri nho nhat: "
+space: .asciiz " "
+newline: .asciiz "\n"
+arr: .space 400
+
+.text
+.globl main
+main:
+    la $a0, prompt_n
+    li $v0, 4
+    syscall
+
+    li $v0, 5
+    syscall
+    move $t0, $v0
+
+    la $s0, arr
+    li $t1, 0
+input_loop:
+    beq $t1, $t0, done_input
+
+    la $a0, prompt_elem
+    li $v0, 4
+    syscall
+
+    move $a0, $t1
+    li $v0, 1
+    syscall
+
+    la $a0, colon
+    li $v0, 4
+    syscall
+
+    li $v0, 5
+    syscall
+
+    sll $t2, $t1, 2
+    add $t3, $s0, $t2
+    sw $v0, 0($t3)
+
+    addi $t1, $t1, 1
+    j input_loop
+
+done_input:
+    lw $t4, 0($s0)
+    move $t5, $t4
+    li $t1, 1
+find_loop:
+    beq $t1, $t0, done_find
+
+    sll $t2, $t1, 2
+    add $t3, $s0, $t2
+    lw $t4, 0($t3)
+
+    bgt $t4, $t5, update_max
+    blt $t4, $t6, update_min
+
+    addi $t1, $t1, 1
+    j find_loop
+
+update_max:
+    move $t5, $t4
+    addi $t1, $t1, 1
+    j find_loop
+
+update_min:
+    move $t6, $t4
+    addi $t1, $t1, 1
+    j find_loop
+
+done_find:
+    la $a0, msg_max
+    li $v0, 4
+    syscall
+
+    move $a0, $t5
+    li $v0, 1
+    syscall
+
+    la $a0, newline
+    li $v0, 4
+    syscall
+
+    la $a0, msg_min
+    li $v0, 4
+    syscall
+
+    move $a0, $t6
+    li $v0, 1
+    syscall
+
+    la $a0, newline
+    li $v0, 4
+    syscall
+
+    li $v0, 10
+    syscall

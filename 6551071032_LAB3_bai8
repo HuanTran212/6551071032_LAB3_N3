@@ -1,0 +1,94 @@
+.data
+prompt_n:       .asciiz "Nhap n (so phan tu): "
+msg_invalid:    .asciiz "\nSo phan tu khong hop le. Thoat.\n"
+prompt_elem:    .asciiz "Nhap phan tu thu "
+colon_space:    .asciiz ": "
+newline:        .asciiz "\n"
+out_label:      .asciiz "\nMang da nhap: "
+space:          .asciiz " "
+
+.text
+.globl main
+main:
+    la   $a0, prompt_n
+    li   $v0, 4
+    syscall
+
+    li   $v0, 5
+    syscall
+    move $t0, $v0
+
+    blez $t0, invalid_n_check
+
+    li   $t2, 4
+    mul  $a0, $t0, $t2
+    li   $v0, 9
+    syscall
+    move $s0, $v0
+
+    li   $t3, 0
+read_loop:
+    beq  $t3, $t0, done_reading
+
+    la   $a0, prompt_elem
+    li   $v0, 4
+    syscall
+
+    move $a0, $t3
+    li   $v0, 1
+    syscall
+
+    la   $a0, colon_space
+    li   $v0, 4
+    syscall
+
+    li   $v0, 5
+    syscall
+    move $t4, $v0
+
+    sll  $t5, $t3, 2
+    add  $t6, $s0, $t5
+    sw   $t4, 0($t6)
+
+    la   $a0, newline
+    li   $v0, 4
+    syscall
+
+    addi $t3, $t3, 1
+    j    read_loop
+
+invalid_n_check:
+    la   $a0, msg_invalid
+    li   $v0, 4
+    syscall
+    j    exit_prog
+
+done_reading:
+    la   $a0, out_label
+    li   $v0, 4
+    syscall
+
+    li   $t3, 0
+print_loop:
+    beq  $t3, $t0, exit_prog
+
+    sll  $t5, $t3, 2
+    add  $t6, $s0, $t5
+    lw   $a0, 0($t6)
+    li   $v0, 1
+    syscall
+
+    la   $a0, space
+    li   $v0, 4
+    syscall
+
+    addi $t3, $t3, 1
+    j    print_loop
+
+exit_prog:
+    la   $a0, newline
+    li   $v0, 4
+    syscall
+
+    li   $v0, 10
+    syscall

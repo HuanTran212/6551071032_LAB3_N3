@@ -1,0 +1,77 @@
+.data
+prompt_in: .asciiz "Nhap vao mot ky tu: "
+output_prefix: .asciiz "Ky tu vua nhap: "
+label_digit: .asciiz " la so\n"
+label_lower: .asciiz " la chu thuong\n"
+label_upper: .asciiz " la chu hoa\n"
+label_other: .asciiz " khong thuoc [0-9], [a-z], [A-Z]\n"
+
+.text
+.globl main
+
+main:
+    li      $v0, 4
+    la      $a0, prompt_in
+    syscall
+
+    li      $v0, 12
+    syscall
+    move    $s0, $v0
+
+    li      $v0, 4
+    la      $a0, output_prefix
+    syscall
+
+    li      $v0, 11
+    move    $a0, $s0
+    syscall
+
+    li      $t0, 48
+    li      $t1, 57
+    blt     $s0, $t0, Check_Lower
+    bgt     $s0, $t1, Check_Lower
+    
+    j       Is_Digit
+
+Check_Lower:
+    li      $t0, 97
+    li      $t1, 122
+    blt     $s0, $t0, Check_Upper
+    bgt     $s0, $t1, Check_Upper
+
+    j       Is_Lower
+
+Check_Upper:
+    li      $t0, 65
+    li      $t1, 90
+    blt     $s0, $t0, Is_Other
+    bgt     $s0, $t1, Is_Other
+
+    j       Is_Upper
+
+Is_Digit:
+    li      $v0, 4
+    la      $a0, label_digit
+    syscall
+    j       Exit
+
+Is_Lower:
+    li      $v0, 4
+    la      $a0, label_lower
+    syscall
+    j       Exit
+
+Is_Upper:
+    li      $v0, 4
+    la      $a0, label_upper
+    syscall
+    j       Exit
+
+Is_Other:
+    li      $v0, 4
+    la      $a0, label_other
+    syscall
+
+Exit:
+    li      $v0, 10
+    syscall

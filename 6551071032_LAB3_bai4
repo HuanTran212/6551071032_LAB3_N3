@@ -1,0 +1,31 @@
+.data
+prompt_in: .asciiz "Nhap mot ky tu: "
+output: .asciiz "Ky tu thuong: "
+ASCII_DIFF: .word 32
+
+.text
+.globl main
+
+main:
+    li      $v0, 4
+    la      $a0, prompt_in
+    syscall
+
+    li      $v0, 12
+    syscall
+
+    move    $t0, $v0
+
+    lw      $t1, ASCII_DIFF
+    add     $t0, $t0, $t1
+
+    li      $v0, 4
+    la      $a0, output
+    syscall
+
+    li      $v0, 11
+    move    $a0, $t0
+    syscall
+
+    li      $v0, 10
+    syscall

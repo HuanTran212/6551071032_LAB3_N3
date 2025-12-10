@@ -1,0 +1,81 @@
+.data
+prompt1: .asciiz "Nhap so thu nhat: "
+prompt2: .asciiz "Nhap so thu hai: "
+label_sum: .asciiz "\nTong: "
+label_diff: .asciiz "\nHieu: "
+label_prod: .asciiz "\nTich: "
+label_quot: .asciiz "\nThuong: "
+label_rem: .asciiz " du "
+
+.text
+.globl main
+
+main:
+    li      $v0, 4
+    la      $a0, prompt1
+    syscall
+
+    li      $v0, 5
+    syscall
+    move    $s0, $v0         
+
+    li      $v0, 4
+    la      $a0, prompt2
+    syscall
+
+    li      $v0, 5
+    syscall
+    move    $s1, $v0        
+
+    add     $t0, $s0, $s1     
+
+    li      $v0, 4
+    la      $a0, label_sum
+    syscall
+
+    li      $v0, 1
+    move    $a0, $t0        
+    syscall
+
+    sub     $t0, $s0, $s1    
+    
+    li      $v0, 4
+    la      $a0, label_diff
+    syscall
+
+    li      $v0, 1
+    move    $a0, $t0           
+    syscall
+
+    mul     $t0, $s0, $s1      
+
+    li      $v0, 4
+    la      $a0, label_prod
+    syscall
+
+    li      $v0, 1
+    move    $a0, $t0         
+    syscall
+
+    div     $s0, $s1         
+    mflo    $t0                
+    mfhi    $t1         
+
+    li      $v0, 4
+    la      $a0, label_quot
+    syscall
+
+    li      $v0, 1
+    move    $a0, $t0
+    syscall
+
+    li      $v0, 4
+    la      $a0, label_rem
+    syscall
+
+    li      $v0, 1
+    move    $a0, $t1
+    syscall
+
+    li      $v0, 10
+    syscall
